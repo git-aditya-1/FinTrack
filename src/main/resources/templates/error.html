@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head th:replace="~{fragments :: head('Request could not be completed')}"></head>
+<body class="public"><a class="skip-link" href="#main">Skip to content</a>
+<header th:replace="~{fragments :: publicNav}"></header>
+<main id="main"><div th:replace="~{fragments :: flash}"></div>
+<section class="panel error-panel"><p class="eyebrow" th:text="${status ?: 500}"></p><h1>We couldn’t complete that request</h1><p th:text="${message ?: 'An unexpected error occurred. Please try again.'}"></p><ul th:if="${validationErrors}"><li th:each="e : ${validationErrors}" th:text="${e}"></li></ul><div class="actions"><a class="btn btn-primary" href="/dashboard">Go to dashboard</a><a href="/">Home</a><button type="button" class="btn btn-outline-secondary" onclick="history.back()">Return to form</button></div></section>
+</main><footer th:replace="~{fragments :: footer}"></footer><div th:replace="~{fragments :: scripts}"></div></body></html>

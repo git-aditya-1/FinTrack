@@ -1,0 +1,12 @@
+package com.fintrack.entity;
+import jakarta.persistence.*; import java.math.BigDecimal; import java.time.*;
+@Entity @Table(name="recurring_transactions") public class RecurringTransaction {
+ @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id; @ManyToOne(fetch=FetchType.LAZY,optional=false) @JoinColumn(name="client_id") private Client client; @ManyToOne(fetch=FetchType.LAZY,optional=false) @JoinColumn(name="category_id") private Category category; @Enumerated(EnumType.STRING) @Column(name="transaction_type",nullable=false) private TransactionType transactionType; @Column(nullable=false,precision=12,scale=2) private BigDecimal amount; @Column(length=500) private String description; @Enumerated(EnumType.STRING) @Column(nullable=false) private RecurringFrequency frequency; @Column(name="next_due_date",nullable=false) private LocalDate nextDueDate; @Column(nullable=false) private boolean active=true; @Column(nullable=false,updatable=false) private LocalDateTime createdAt;
+ protected RecurringTransaction(){} public RecurringTransaction(Client c,Category cat,TransactionType t,BigDecimal a,String d,RecurringFrequency f,LocalDate due){client=c;category=cat;transactionType=t;amount=a;description=d;frequency=f;nextDueDate=due;} @PrePersist void create(){createdAt=LocalDateTime.now();}
+ public void edit(Category cat,TransactionType type,BigDecimal value,String note,RecurringFrequency freq,LocalDate date){category=cat;transactionType=type;amount=value;description=note;frequency=freq;nextDueDate=date;}
+ public void activate(){active=true;}
+ public void deactivate(){active=false;}
+ public void advance(){nextDueDate=switch(frequency){case WEEKLY->nextDueDate.plusWeeks(1);case MONTHLY->advanceMonths(1);case QUARTERLY->advanceMonths(3);case YEARLY->advanceMonths(12);};}
+ private LocalDate advanceMonths(int months){LocalDate next=nextDueDate.plusMonths(months);return nextDueDate.getDayOfMonth()==nextDueDate.lengthOfMonth()?next.withDayOfMonth(next.lengthOfMonth()):next;}
+ public Long getId(){return id;} public Client getClient(){return client;} public Category getCategory(){return category;} public TransactionType getTransactionType(){return transactionType;} public BigDecimal getAmount(){return amount;} public String getDescription(){return description;} public RecurringFrequency getFrequency(){return frequency;} public LocalDate getNextDueDate(){return nextDueDate;} public boolean isActive(){return active;}
+}

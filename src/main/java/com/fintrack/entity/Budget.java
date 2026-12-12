@@ -1,0 +1,7 @@
+package com.fintrack.entity;
+import jakarta.persistence.*; import java.math.BigDecimal; import java.time.LocalDateTime;
+@Entity @Table(name="budgets",uniqueConstraints=@UniqueConstraint(name="uk_budget_scope",columnNames={"client_id","category_id","budget_month","budget_year"})) public class Budget {
+ @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id; @ManyToOne(fetch=FetchType.LAZY,optional=false) @JoinColumn(name="client_id") private Client client; @ManyToOne(fetch=FetchType.LAZY,optional=false) @JoinColumn(name="category_id") private Category category; @Column(name="budget_month",nullable=false) private int month; @Column(name="budget_year",nullable=false) private int year; @Column(name="limit_amount",nullable=false,precision=12,scale=2) private BigDecimal limitAmount; @Column(nullable=false,updatable=false) private LocalDateTime createdAt; @Column(nullable=false) private LocalDateTime updatedAt;
+ protected Budget(){} public Budget(Client c,Category cat,int m,int y,BigDecimal limit){client=c;category=cat;month=m;year=y;limitAmount=limit;} @PrePersist void create(){createdAt=updatedAt=LocalDateTime.now();} @PreUpdate void updateTime(){updatedAt=LocalDateTime.now();} public void updateLimit(BigDecimal value){limitAmount=value;}
+ public Long getId(){return id;} public Client getClient(){return client;} public Category getCategory(){return category;} public int getMonth(){return month;} public int getYear(){return year;} public BigDecimal getLimitAmount(){return limitAmount;}
+}

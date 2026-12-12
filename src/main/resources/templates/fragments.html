@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><body>
+<head th:fragment="head(title)"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="|${title} · FinTrack|"></title><link rel="stylesheet" href="/vendor/bootstrap-5.3.9.min.css"><link rel="stylesheet" href="/fintrack.css"></head>
+<aside th:fragment="sidebar" id="sidebar"><a class="wordmark" href="/dashboard"><span class="mark" aria-hidden="true">F</span>FinTrack</a><p class="nav-label">YOUR WORKSPACE</p><nav aria-label="Workspace">
+<a href="/dashboard">Dashboard</a><a href="/transactions/EXPENSE">Expenses</a><a href="/transactions/INCOME">Income</a><a href="/budgets">Budgets</a><a href="/categories">Categories</a><a href="/recurring">Recurring transactions</a><a href="/reports">Reports</a><a href="/account">Account</a></nav>
+<div class="sidebar-bottom"><span th:if="${demoMode}" class="demo">Demo Mode</span><form th:action="@{/logout}" method="post"><button class="sidebar-logout">Sign out</button></form></div></aside>
+<header th:fragment="topbar" class="topbar"><button class="mobile-menu" aria-controls="sidebar" aria-expanded="false">Menu</button><span class="muted">Personal finance, clearly.</span><a class="account-link" href="/account" sec:authentication="name">Account</a></header>
+<header th:fragment="publicNav" class="public-nav"><a class="wordmark" href="/"><span class="mark" aria-hidden="true">F</span>FinTrack</a><nav aria-label="Public navigation"><a href="/login">Sign in</a><a class="btn btn-primary" href="/register">Create account</a></nav></header>
+<footer th:fragment="footer"><span>FinTrack · Personal finance management</span><span>Built by Aditya Kumar</span></footer>
+<div th:fragment="flash"><p role="status" class="alert alert-success" th:if="${success}" th:text="${success}"></p><p role="alert" class="alert alert-danger" th:if="${notice}" th:text="${notice}"></p></div>
+<div th:fragment="errors" th:if="${#fields.hasAnyErrors()}" role="alert" class="alert alert-danger"><strong>Check these fields</strong><ul><li th:each="error : ${#fields.allErrors()}" th:text="${error}"></li></ul></div>
+<div th:fragment="summary" class="summary-grid">
+<section class="summary-card"><span>Monthly income</span><strong class="positive" th:text="${@display.money(summary.income)}"></strong></section>
+<section class="summary-card"><span>Monthly expenses</span><strong class="negative" th:text="${@display.money(summary.expenses)}"></strong></section>
+<section class="summary-card"><span>Net balance</span><strong th:classappend="${summary.balance.signum() &lt; 0 ? 'negative' : 'positive'}" th:text="${@display.money(summary.balance)}"></strong></section>
+<section class="summary-card"><span>Savings rate</span><strong th:text="${@display.percent(summary.savingsRate)}"></strong></section>
+<section class="summary-card"><span>Transactions</span><strong th:text="${summary.count}"></strong></section></div>
+<p th:fragment="empty(message)" class="empty" th:text="${message}"></p>
+<form th:fragment="month" class="month-picker"><label for="report-month">Reporting month</label><input id="report-month" name="month" type="month" th:value="${month}" required min="2000-01" max="2100-12"><button class="btn btn-primary">View month</button></form>
+<div th:fragment="budgetRows"><div class="budget-row" th:each="row : ${budgets}"><div class="d-flex justify-content-between gap-2"><strong th:text="${row.budget.category.name}"></strong><span class="state" th:classappend="${row.percent > 100 ? 'over' : ''}" th:text="${row.state()}"></span></div>
+<p><span th:text="${@display.money(row.spent)}"></span> of <span th:text="${@display.money(row.budget.limitAmount)}"></span><span class="float-end" th:text="|${row.percent}% used|"></span></p>
+<progress max="100" th:value="${row.bar()}" th:attr="aria-label=|${row.budget.category.name} budget utilization|"></progress>
+<p class="negative" th:if="${row.overAmount().signum()>0}" th:text="|Over by ${@display.money(row.overAmount())}|"></p></div>
+<p th:if="${budgets.empty}" class="empty">No category budgets in this month.</p></div>
+<div th:fragment="pagination" class="pager"><span th:text="|${rows.totalElements} records · page ${rows.number+1} of ${T(java.lang.Math).max(1,rows.totalPages)}|"></span>
+<a th:if="${rows.hasPrevious()}" th:href="@{/transactions/{t}(t=${type},start=${ledgerFilter.start},end=${ledgerFilter.end},categoryId=${ledgerFilter.categoryId},minAmount=${ledgerFilter.minAmount},maxAmount=${ledgerFilter.maxAmount},sort=${ledgerFilter.sort},search=${ledgerFilter.search},direction=${ledgerFilter.direction},page=${rows.number-1})}">Previous</a>
+<a th:if="${rows.hasNext()}" th:href="@{/transactions/{t}(t=${type},start=${ledgerFilter.start},end=${ledgerFilter.end},categoryId=${ledgerFilter.categoryId},minAmount=${ledgerFilter.minAmount},maxAmount=${ledgerFilter.maxAmount},sort=${ledgerFilter.sort},search=${ledgerFilter.search},direction=${ledgerFilter.direction},page=${rows.number+1})}">Next</a></div>
+<dialog th:fragment="confirm" id="confirm-dialog"><form method="dialog"><h2>Confirm deletion</h2><p>This record will be removed. Do you want to continue?</p><div class="actions"><button type="button" data-cancel value="cancel" class="btn btn-outline-secondary">Cancel</button><button type="button" data-delete-confirm value="confirm" class="btn btn-danger">Delete record</button></div></form></dialog>
+<div th:fragment="scripts"><dialog th:replace="~{fragments :: confirm}"></dialog><script src="/fintrack.js" defer></script></div>
+</body></html>

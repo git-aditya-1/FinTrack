@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head th:replace="~{fragments :: head('Transaction details')}"></head>
+<body ><a class="skip-link" href="#main">Skip to content</a>
+<aside th:replace="~{fragments :: sidebar}"></aside><header th:replace="~{fragments :: topbar}"></header>
+<main id="main"><div th:replace="~{fragments :: flash}"></div>
+<div class="page-heading"><div><p class="eyebrow">Your workspace</p><h1>Transaction details</h1><p class="muted">Review this entry.</p></div><div class="actions"></div></div><section class="panel form-panel"><h2 th:text="${@display.money(entry.amount)}"></h2><dl><dt>Category</dt><dd th:text="${entry.category.name}"></dd><dt>Date</dt><dd th:text="${@display.date(entry.dateTime)}"></dd><dt>Description</dt><dd class="preserve-lines" th:text="${entry.description}"></dd><dt>Created</dt><dd th:text="${@display.date(entry.createdAt)}"></dd></dl><a th:href="@{/transactions/{t}/{id}/edit(t=${type},id=${entry.id})}">Edit transaction</a></section>
+</main><footer th:replace="~{fragments :: footer}"></footer><div th:replace="~{fragments :: scripts}"></div></body></html>

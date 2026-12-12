@@ -1,0 +1,1 @@
+package com.fintrack.dto; import jakarta.validation.constraints.*; public record RegistrationRequest(@NotBlank @Size(max=80) String firstName,@NotBlank @Size(max=80) String lastName,@NotBlank @Email @Size(max=254) String email,@NotBlank @Pattern(regexp="^[A-Za-z0-9._-]{3,50}$") String username,@NotBlank @Size(min=8,max=72) String password){}

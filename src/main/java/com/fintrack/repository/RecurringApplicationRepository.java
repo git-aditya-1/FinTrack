@@ -1,0 +1,1 @@
+package com.fintrack.repository; import com.fintrack.entity.RecurringApplication; import org.springframework.data.jpa.repository.JpaRepository; import java.time.LocalDate; public interface RecurringApplicationRepository extends JpaRepository<RecurringApplication,Long>{boolean existsByRecurringId(Long id); boolean existsByRecurringIdAndDueDate(Long id,LocalDate date);}

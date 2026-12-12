@@ -1,0 +1,1 @@
+package com.fintrack.repository; import com.fintrack.entity.AuditEvent; import org.springframework.data.jpa.repository.JpaRepository; public interface AuditEventRepository extends JpaRepository<AuditEvent,Long>{ boolean existsByClientIdAndEventType(Long clientId, String eventType); }

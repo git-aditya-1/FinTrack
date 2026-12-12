@@ -1,0 +1,4 @@
+CREATE TABLE clients (id BIGINT AUTO_INCREMENT PRIMARY KEY, first_name VARCHAR(80) NOT NULL, last_name VARCHAR(80) NOT NULL, email VARCHAR(254) NOT NULL, created_at DATETIME(6) NOT NULL, CONSTRAINT uk_clients_email UNIQUE(email));
+CREATE TABLE users (id BIGINT AUTO_INCREMENT PRIMARY KEY, username VARCHAR(50) NOT NULL, password_hash VARCHAR(100) NOT NULL, enabled BOOLEAN NOT NULL, client_id BIGINT NOT NULL, created_at DATETIME(6) NOT NULL, CONSTRAINT uk_users_username UNIQUE(username), CONSTRAINT uk_users_client UNIQUE(client_id), CONSTRAINT fk_users_client FOREIGN KEY(client_id) REFERENCES clients(id));
+CREATE TABLE roles (id BIGINT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(50) NOT NULL, CONSTRAINT uk_roles_name UNIQUE(name));
+CREATE TABLE users_roles (user_id BIGINT NOT NULL, role_id BIGINT NOT NULL, PRIMARY KEY(user_id,role_id), CONSTRAINT fk_ur_user FOREIGN KEY(user_id) REFERENCES users(id), CONSTRAINT fk_ur_role FOREIGN KEY(role_id) REFERENCES roles(id));

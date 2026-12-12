@@ -1,0 +1,1 @@
+package com.fintrack.dto; import jakarta.validation.constraints.*; import java.math.BigDecimal; import java.time.LocalDateTime; public record TransactionRequest(@NotNull Long categoryId,@NotNull @DecimalMin("0.01") @Digits(integer=10,fraction=2) BigDecimal amount,@NotNull @PastOrPresent LocalDateTime dateTime,@Size(max=500) String description){}

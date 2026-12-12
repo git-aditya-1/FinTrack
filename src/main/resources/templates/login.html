@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head th:replace="~{fragments :: head('Sign in')}"></head>
+<body class="public"><a class="skip-link" href="#main">Skip to content</a>
+<header th:replace="~{fragments :: publicNav}"></header>
+<main id="main"><div th:replace="~{fragments :: flash}"></div>
+<section class="auth-card panel"><p class="eyebrow">Welcome back</p><h1>Sign in to FinTrack</h1><p role="alert" class="alert alert-danger" th:if="${param.error}">Invalid username or password.</p><p th:if="${param.registered}" class="positive">Your account is ready. Sign in to continue.</p><form th:action="@{/login}" method="post" class="stack"><label>Username<input name="username" autocomplete="username" required maxlength="50"></label><label>Password<span class="password-field"><input type="password" name="password" required minlength="8" maxlength="72" autocomplete="new-password"><button type="button" class="toggle-password" aria-label="Show password">Show</button></span></label><button class="btn btn-primary">Sign in</button></form><p>New here? <a href="/register">Create an account</a></p><details th:if="${demoMode}"><summary>Try the demo accounts</summary><p><code>demo.asha</code> / <code>demo.asha-local</code><br><code>demo.dev</code> / <code>demo.dev-local</code></p></details></section>
+</main><footer th:replace="~{fragments :: footer}"></footer><div th:replace="~{fragments :: scripts}"></div></body></html>

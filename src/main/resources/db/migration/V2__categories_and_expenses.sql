@@ -1,0 +1,5 @@
+CREATE TABLE categories (id BIGINT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(80) NOT NULL, transaction_type VARCHAR(10) NOT NULL, owner_id BIGINT NULL, active BOOLEAN NOT NULL, CONSTRAINT fk_categories_owner FOREIGN KEY(owner_id) REFERENCES clients(id));
+CREATE UNIQUE INDEX uk_categories_owner_scope ON categories (owner_id, transaction_type, name);
+CREATE INDEX idx_categories_owner_type ON categories(owner_id,transaction_type,active);
+CREATE TABLE expenses (id BIGINT AUTO_INCREMENT PRIMARY KEY, client_id BIGINT NOT NULL, category_id BIGINT NOT NULL, amount DECIMAL(12,2) NOT NULL, date_time DATETIME(6) NOT NULL, description VARCHAR(500), created_at DATETIME(6) NOT NULL, updated_at DATETIME(6) NOT NULL, CONSTRAINT ck_expense_amount CHECK(amount > 0), CONSTRAINT fk_expense_client FOREIGN KEY(client_id) REFERENCES clients(id), CONSTRAINT fk_expense_category FOREIGN KEY(category_id) REFERENCES categories(id));
+CREATE INDEX idx_expense_owner_date ON expenses(client_id,date_time); CREATE INDEX idx_expense_owner_category ON expenses(client_id,category_id);

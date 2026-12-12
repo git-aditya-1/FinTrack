@@ -1,0 +1,1 @@
+package com.fintrack.dto; import com.fintrack.entity.TransactionType; import jakarta.validation.constraints.*; public record CategoryRequest(@NotBlank @Size(max=80) String name,@NotNull TransactionType transactionType){}

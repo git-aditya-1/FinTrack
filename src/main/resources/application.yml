@@ -1,0 +1,25 @@
+spring:
+  application.name: FinTrack
+  profiles:
+    default: demo
+    group.prod: mysql
+  datasource:
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 10000
+  jpa:
+    hibernate.ddl-auto: validate
+    open-in-view: false
+    show-sql: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: false
+server:
+  address: 127.0.0.1
+  servlet.session.cookie:
+    http-only: true
+    same-site: lax
+management.endpoints.web.exposure.include: health
+management.endpoint.health.show-details: never
+logging.level.org.hibernate.SQL: OFF

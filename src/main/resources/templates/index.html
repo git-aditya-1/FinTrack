@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head th:replace="~{fragments :: head('Your finances, in focus')}"></head>
+<body class="public"><a class="skip-link" href="#main">Skip to content</a>
+<header th:replace="~{fragments :: publicNav}"></header>
+<main id="main"><div th:replace="~{fragments :: flash}"></div>
+<section class="hero"><p class="eyebrow">A clearer view of your money</p><h1>Make room for<br>what matters.</h1><p class="lead">Track everyday spending, plan your monthly budget, and see your financial progress in one place.</p><div class="actions"><a class="btn btn-primary btn-lg" href="/register">Start tracking</a><a class="btn btn-outline-secondary btn-lg" href="/login">Sign in</a></div></section>
+<div class="feature-grid"><section class="panel"><h2>Expense tracking</h2><p>Keep a clear record of purchases and filter by date, category or amount.</p></section><section class="panel"><h2>Income management</h2><p>Bring salary, freelance projects and other earnings into one view.</p></section><section class="panel"><h2>Budget monitoring</h2><p>Set category limits and spot overspending while you can act on it.</p></section><section class="panel"><h2>Financial analytics</h2><p>Compare monthly trends and export your records for further analysis.</p></section><section class="panel"><h2>Your own workspace</h2><p>Your account keeps your financial records together with secure sign-in.</p></section></div>
+</main><footer th:replace="~{fragments :: footer}"></footer><div th:replace="~{fragments :: scripts}"></div></body></html>
